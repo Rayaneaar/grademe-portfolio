@@ -1,4 +1,4 @@
-int	isdigit(int c)
+int	gm_isdigit(int c)
 {
 	if (c <= '9' && c >= '0')
 		return (1);
