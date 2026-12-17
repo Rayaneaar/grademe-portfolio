@@ -1,50 +1,32 @@
 #include <unistd.h>
 
-int ft_strlen(char *str)
-{
-    int i = 0;
-
-    while (str[i])
-        i++;
-    return (i);
-}
-
-void ft_putchar(char c)
-{
-    write(1, &c, 1);
-}
-
-int main(int ac, char **av)
+int len(char *s)
 {
 	int i = 0;
-if (ac != 2)
-{
-    write(1, "wrong number of arguments", 25);
-    write(1, "\n", 1);
-    return (0);
+	while (s[i])
+		i++;
+	return (i);
 }
 
-i = ft_strlen(av[1]) - 1;
-
-while (i >= 0 && (av[1][i] == ' ' || av[1][i] == '\t'))
-    i--;
-
-if (i < 0)
+int	main(int ac, char **av)
 {
-    write(1, "\n", 1);
-    return (0);
-}
+	if (ac !=  2 )
+	{
+		write(1 ,"wrong number of arguments\n",len("wrong number of arguments\n"));
+		return(0);
+	}
 
-while (i >= 0 && av[1][i] != ' ' && av[1][i] != '\t')
-    i--;
-
-i++;
-
-while (av[1][i] && av[1][i] != ' ' && av[1][i] != '\t')
-{
-    ft_putchar(av[1][i]);
-    i++;
-}
-
-write(1, "\n", 1);
+	int i = len(av[1]) - 1;
+	while ( (av[1][i] == 32 ||(av[1][i] >= 9 && av[1][i] <= 13)))
+		i--;
+	while (i >= 0 && !(av[1][i] == 32 ||(av[1][i] >= 9 && av[1][i] <= 13)))
+		i--;
+	i++;
+	while (i >= 0 && av[1][i] && !(av[1][i] == 32 ||(av[1][i] >= 9 && av[1][i] <= 13)))
+	{
+		write(1, &av[1][i] , 1);
+		i++;
+	}
+	write(1 , "\n" , 1);
+	return (0);
 }
