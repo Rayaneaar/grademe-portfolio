@@ -1,4 +1,4 @@
-# rot_13
+# rot\_13
 
 Encode a string using the ROT13 substitution cipher
 
@@ -6,5 +6,6 @@ Encode a string using the ROT13 substitution cipher
 **Allowed functions:** write
 
 Solved in practice.
+Validated 2 times. Earlier versions are in this file's git history.
 
 [Read the full exercise on Grademe](https://grademe.io/app/exercise/rot-13)

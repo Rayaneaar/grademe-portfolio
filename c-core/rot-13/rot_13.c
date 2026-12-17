@@ -1,61 +1,27 @@
 #include <unistd.h>
-void ft_putchar(char c)
-{
-	write(1, &c , 1);
-}
-int	main(int argc, char **argv)
-{
-	int	index;
-	int i = 0;
-	char *error = "wrong number of arguments";
-	if (argc == 2)
-	{
-		while (argv[1][i])
-		{
-			index = 0;	
-			if (argv[1][i] <= 'z' && argv[1][i] >= 'a')
-			{
-				if (argv[1][i] <= 'm' && argv[1][i] >= 'a')
-				{
-					index = argv[1][i] + 13;
-					ft_putchar(index);
-				}
-				if (argv[1][i] <= 'z' && argv[1][i] >= 'n')
-				{
-					index = argv[1][i] - 13;
-					ft_putchar(index);
-				}
-			}
-			else if (argv[1][i] <= 'Z' && argv[1][i] >= 'A')
-			{
-				if (argv[1][i] <= 'M' && argv[1][i] >= 'A')
-				{
-					index = argv[1][i] + 13;
-					ft_putchar(index);
-				}
-			
-				if (argv[1][i] <= 'Z' && argv[1][i] >= 'N')
-				{
-					index = argv[1][i]- 13;
-					ft_putchar(index);
-				}
-			}		
-			else 
-				ft_putchar(argv[1][i]);
-			
-			i++;
-		}
 
-	}
-	else
+int	main(int ac, char **av)
+{
+	if (ac != 2)
 	{
-		i = 0;
-		while (error[i])
-		{
-			ft_putchar(error[i]);
-			i++;
-		}
+		write(1 , "wrong number of arguments\n" , 26);
+		return (0);
 	}
-	ft_putchar('\n');
+	int i = 0;
+	while (av[1][i])
+	{
+		if ((av[1][i] <= 'Z' && av[1][i] >= 'A') || (av[1][i] <= 'z' && av[1][i] >= 'a'))
+		{
+			if ((av[1][i] <= 'M' && av[1][i] >= 'A') || (av[1][i] <= 'm' && av[1][i] >= 'a'))
+				av[1][i] += 13;
+			else if(((av[1][i] <= 'Z' && av[1][i] > 'M') || (av[1][i] <= 'z' && av[1][i] > 'm')))
+				av[1][i] -= 13;
+			write(1 , &av[1][i] , 1);
+		}
+		else
+			write(1 , &av[1][i] , 1);
+		i++;
+	}
+	write(1 , "\n" , 1);
 	return (0);
 }
