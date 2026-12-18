@@ -1,39 +1,29 @@
 #include <unistd.h>
-void	ft_putchar(char c)
-{
-	write(1, &c , 1);
-}
-int	is_alpha(char c)
-{
-	if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
-	{
-		return (1);
-	}
-	return (0);
-}
+
 int	main(int ac, char **av)
 {
-	int i = 0;
-	if (ac >= 2)
+
+	if (ac != 2)
 	{
-		while(av[1][i])
-		{
-			if (is_alpha(av[1][i]))
-			{
-				if (av[1][i] == 'z')
-					ft_putchar('a');
-				else if (av[1][i] == 'Z')
-					ft_putchar('A');
-				else
-					ft_putchar(av[1][i] + 1);
-			}
-			else
-			ft_putchar(av[1][i]);
-			i++;
-		}
+		write(1 , "wrong number of arguments\n" , 26);
+		return(0);
 	}
-	else 
-		write(1 , "wrong number of arguments", 25);
-	ft_putchar('\n');
-	return (0);
+	int i = 0;
+	while (av[1][i])
+	{
+		if ((av[1][i] <= 'Z' && av[1][i] >= 'A') || (av[1][i] <= 'z' && av[1][i] >= 'a'))
+		{
+			if (av[1][i] == 'Z')
+				av[1][i] = 'A';
+			else if (av[1][i] == 'z')
+				av[1][i] = 'a';
+			else
+				av[1][i]++;
+		}
+		write(1 , &av[1][i] , 1);
+		i++;
+	}
+	write(1 , "\n" , 1);
+	return 0;
+
 }
