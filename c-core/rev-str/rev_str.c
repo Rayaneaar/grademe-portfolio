@@ -1,25 +1,22 @@
-int ft_strlen(char *str)
+int len(char *s)
 {
-	int	i = 0;
-	while (str[i])
+	int i = 0;
+	while (s[i])
 		i++;
-	return (i);
+	return i;
 }
-
-char	*rev_str(char *str)
+char *rev_str(char *s)
 {
-	int		last;
-	int start;
-	char tmp;
-	last = ft_strlen(str) - 1;
-	start = 0;
-	while (start < last)
+	int rev = len(s) - 1;
+	int i = 0;
+	int temp;
+	while (i < rev)
 	{
-		tmp = str[start];
-		str[start] = str[last];
-		str[last] = tmp;
-		start++;
-		last--;
+		temp = s[i];
+		s[i] = s[rev];
+		s[rev] = temp;
+		rev--;
+		i++;
 	}
-	return (str);
+	return s;
 }

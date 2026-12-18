@@ -1,6 +1,6 @@
-# rev_str
+# rev\_str
 
-Reverse a null-terminated string in place and return it
+Reverse a null\-terminated string in place and return it
 
 ```c
 char *rev_str(char *str)
@@ -10,5 +10,6 @@ char *rev_str(char *str)
 **Allowed functions:** none
 
 Solved in practice.
+Validated 3 times. Earlier versions are in this file's git history.
 
 [Read the full exercise on Grademe](https://grademe.io/app/exercise/rev-str)
