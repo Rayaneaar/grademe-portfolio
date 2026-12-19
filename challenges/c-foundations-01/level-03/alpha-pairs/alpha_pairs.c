@@ -1,13 +1,15 @@
 #include <unistd.h>
-void ft_putchar(char c)
-{
-	write(1, &c , 1);
+int len(char *s){
+	int i = 0;
+	while (s[i])
+		i++;
+	return i;
 }
 int	main(int argc, char **argv)
 {
 	(void)argc;
 	(void)argv;
-	write(1, "aaBBccDDeeFFggHHiiJJkkLLmmNNooPPqqRRssTTuuVVwwXXyyZZ",52);
-	ft_putchar('\n');
+	write(1 , "aaBBccDDeeFFggHHiiJJkkLLmmNNooPPqqRRssTTuuVVwwXXyyZZ" ,len("aaBBccDDeeFFggHHiiJJkkLLmmNNooPPqqRRssTTuuVVwwXXyyZZ"));
+	write(1 , "\n" , 1);
 	return (0);
 }

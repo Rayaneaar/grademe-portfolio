@@ -1,6 +1,7 @@
-int	toupper(int c)
+int	gm_toupper(int c)
 {
-	if (c >= 'a' && c <= 'z')
-		c -= 32;
-	return (c);
+	if (c <= 'z' && c >= 'a')
+		return (c -= 32);
+	else
+		return (c);
 }
